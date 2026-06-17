@@ -35,18 +35,22 @@ export function getOpenPromise<T>(): OpenPromise<T> {
         reject
     });
 
+    // These handlers only mirror settlement into the state flags. The promise
+    // returned by `.then()` is intentionally discarded, so the rejection handler
+    // must NOT rethrow: rethrowing would reject that discarded promise with no
+    // handler attached, surfacing as an unhandled rejection every time the open
+    // promise is rejected. Consumers still await `promise` itself, which rejects
+    // normally regardless of what these handlers do.
     promise.then(
-        (v: T) => {
+        () => {
             promise.isResolved = true;
             promise.isPending = false;
             promise.isRejected = false;
-            return v;
         },
-        (e: any) => {
+        () => {
             promise.isResolved = false;
             promise.isPending = false;
             promise.isRejected = true;
-            throw e;
         }
     );
 
