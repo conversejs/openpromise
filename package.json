@@ -1,6 +1,6 @@
 {
   "name": "@converse/openpromise",
-  "version": "0.0.4",
+  "version": "0.0.5",
   "description": "An open promise is a promise which can be resolved or rejected outside of its closure",
   "type": "module",
   "main": "dist/openpromise.js",
